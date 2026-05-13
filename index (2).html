@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roubenka Záhoří – Orlické hory</title>
+  <meta name="description" content="Roubenka v Orlickém Záhoří, v srdci Orlických hor. Ubytování pro celou rodinu, maximálně 14 osob.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark:        #0F0805;
+      --wood-deep:   #2C1507;
+      --wood-mid:    #5C2D0E;
+      --wood-warm:   #8B4513;
+      --cream:       #EFE3CE;
+      --cream-light: #F5ECD8;
+      --gold:        #C9952A;
+      --gold-light:  #E8B84B;
+      --text-dark:   #1A0F06;
+      --text-muted:  #6B5A4A;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.8rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(15,8,5,0.96);
+      backdrop-filter: blur(14px);
+      padding: 1rem 3rem;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.35);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; color: var(--cream);
+      text-decoration: none; letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream); text-decoration: none;
+      font-size: 0.82rem; letter-spacing: 0.13em; text-transform: uppercase;
+      opacity: 0.8; transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold-light); }
+    .nav-phone {
+      color: var(--gold-light); font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.04em; text-decoration: none; transition: color 0.2s;
+    }
+    .nav-phone:hover { color: var(--cream); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span { width: 26px; height: 2px; background: var(--cream); display: block; transition: all 0.3s; }
+
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(12,6,3,0.98);
+      flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: var(--cream); font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; text-decoration: none; transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--gold-light); }
+    .mobile-nav-close {
+      position: absolute; top: 1.5rem; right: 1.8rem;
+      color: var(--cream); font-size: 1.5rem; cursor: pointer;
+      background: none; border: none; font-family: 'Lato';
+    }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh; min-height: 700px;
+      position: relative; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://www.roubenka-zahori.cz/templates/images/slider.jpg') center/cover no-repeat;
+      transform: scale(1.12); will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(12,6,3,.5) 0%, rgba(12,6,3,.18) 45%, rgba(12,6,3,.68) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; color: var(--cream); padding: 0 2rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 1.4rem;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      line-height: 1.08; margin-bottom: 1.1rem;
+      opacity: 0; transform: translateY(32px);
+      animation: fadeUp 0.9s ease 0.5s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+    .hero-subtitle {
+      font-size: 1.1rem; font-weight: 300; letter-spacing: 0.06em;
+      margin-bottom: 2.8rem; opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.75s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s ease 1s forwards;
+    }
+    .btn-primary {
+      padding: 1rem 2.6rem; background: var(--gold); color: var(--dark);
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      font-size: 0.82rem; text-decoration: none; border: none; cursor: pointer;
+      display: inline-block; transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-3px); }
+    .btn-outline {
+      padding: 1rem 2.6rem; border: 1.5px solid rgba(245,237,224,0.65);
+      color: var(--cream); font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+      font-size: 0.82rem; text-decoration: none; display: inline-block;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-3px); }
+    .hero-scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(245,237,224,0.55); font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      animation: float 2.5s ease-in-out infinite;
+    }
+    .hero-scroll-hint::after {
+      content: ''; width: 1px; height: 38px;
+      background: linear-gradient(to bottom, rgba(245,237,224,0.55), transparent);
+    }
+
+    /* ── HIGHLIGHTS ── */
+    .highlights {
+      background: var(--wood-deep); padding: 0 3rem;
+      display: grid; grid-template-columns: repeat(4,1fr);
+    }
+    .highlight-item {
+      text-align: center; padding: 2.5rem 1.5rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .highlight-item:last-child { border-right: none; }
+    .highlight-item.visible { opacity: 1; transform: translateY(0); }
+    .highlight-item h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light); font-size: 1.05rem; margin-bottom: 0.4rem;
+    }
+    .highlight-item p { color: rgba(245,237,224,0.58); font-size: 0.84rem; line-height: 1.55; }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 6.5rem 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.9rem; display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem,4vw,3rem); line-height: 1.2;
+      color: var(--text-dark); margin-bottom: 1.4rem;
+    }
+    .section-body { font-size: 1.05rem; line-height: 1.85; color: var(--text-muted); max-width: 64ch; }
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── O CHATĚ ── */
+    #o-chate { background: var(--cream-light); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5.5rem; align-items: center; }
+    .about-images { position: relative; height: 540px; }
+    .about-img-main {
+      position: absolute; top: 0; left: 0; width: 76%; height: 80%;
+      object-fit: cover; box-shadow: 0 24px 64px rgba(0,0,0,0.16);
+      transition: transform 0.6s ease;
+    }
+    .about-img-main:hover { transform: scale(1.02); }
+    .about-img-secondary {
+      position: absolute; bottom: 0; right: 0; width: 58%; height: 52%;
+      object-fit: cover; box-shadow: 0 18px 48px rgba(0,0,0,0.14);
+      border: 5px solid var(--cream-light); transition: transform 0.6s ease;
+    }
+    .about-img-secondary:hover { transform: scale(1.02); }
+    .img-placeholder {
+      background: rgba(44,21,7,0.07);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .about-badge {
+      position: absolute; top: 50%; left: 60%; transform: translate(-50%,-50%);
+      background: var(--gold); color: var(--dark);
+      width: 92px; height: 92px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; line-height: 1;
+      box-shadow: 0 8px 28px rgba(201,149,42,0.45); z-index: 3;
+    }
+    .about-badge small {
+      font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-family: 'Lato'; margin-top: 2px;
+    }
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 2.5rem; }
+    .about-feature { display: flex; align-items: flex-start; gap: 0.7rem; }
+    .about-feature-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-top: 0.42rem; flex-shrink: 0; }
+    .about-feature p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* ── VYBAVENÍ ── */
+    #vybaveni { background: var(--wood-deep); }
+    #vybaveni .section-title { color: var(--cream); }
+    #vybaveni .section-label { color: var(--gold-light); }
+    .equipment-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.5px; margin-top: 3.5rem;
+      background: rgba(255,255,255,0.05);
+    }
+    .eq-card {
+      background: rgba(255,255,255,0.035); padding: 2.5rem 2rem;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease, background 0.3s;
+    }
+    .eq-card:hover { background: rgba(255,255,255,0.075); }
+    .eq-card.visible { opacity: 1; transform: translateY(0); }
+    .eq-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--cream); margin-bottom: 0.7rem; }
+    .eq-card p { font-size: 0.88rem; line-height: 1.72; color: rgba(245,237,224,0.58); }
+
+    /* ── GALERIE ── */
+    #galerie { background: var(--cream); padding-bottom: 5rem; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      grid-template-rows: 320px 280px;
+      gap: 0.6rem; margin-top: 3rem;
+    }
+    .gallery-item {
+      overflow: hidden; cursor: pointer;
+      opacity: 0; transform: scale(0.97);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      background: rgba(44,21,7,0.06);
+    }
+    .gallery-item.visible { opacity: 1; transform: scale(1); }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    /* ── CENÍK ── */
+    #cenik { background: var(--cream-light); }
+    .pricing-intro { max-width: 60ch; margin: 0 auto; text-align: center; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .price-card {
+      border: 1px solid rgba(44,21,7,0.1);
+      padding: 2.5rem 2rem; position: relative;
+      background: var(--cream-light);
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s;
+    }
+    .price-card.visible { opacity: 1; transform: translateY(0); }
+    .price-card:hover { box-shadow: 0 14px 44px rgba(0,0,0,0.09); transform: translateY(-5px); }
+    .price-card.featured { background: var(--wood-deep); border-color: var(--gold); }
+    .price-season {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.5rem; display: block;
+    }
+    .price-card.featured .price-season { color: var(--gold-light); }
+    .price-amount { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--text-dark); line-height: 1; }
+    .price-card.featured .price-amount { color: var(--gold-light); }
+    .price-amount span { font-size: 0.9rem; font-family: 'Lato'; }
+    .price-note { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.3rem; margin-bottom: 1.6rem; }
+    .price-card.featured .price-note { color: rgba(245,237,224,0.6); }
+    .price-divider { height: 1px; background: rgba(44,21,7,0.1); margin-bottom: 1.5rem; }
+    .price-card.featured .price-divider { background: rgba(255,255,255,0.1); }
+    .price-detail { font-size: 0.86rem; color: var(--text-muted); line-height: 1.72; }
+    .price-card.featured .price-detail { color: rgba(245,237,224,0.62); }
+    .pricing-note {
+      margin-top: 2.5rem; padding: 2rem 2.5rem;
+      background: rgba(44,21,7,0.04);
+      border-left: 3px solid var(--gold);
+      font-size: 0.9rem; color: var(--text-muted); line-height: 1.78;
+    }
+    .pricing-note strong { color: var(--text-dark); }
+
+    /* ── REZERVACE ── */
+    #rezervace { background: var(--wood-deep); }
+    #rezervace .section-title { color: var(--cream); }
+    #rezervace .section-label { color: var(--gold-light); }
+    .rezervace-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 3.5rem; }
+    .rezervace-col h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem;
+      color: var(--cream); margin-bottom: 1.4rem; padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .rezervace-iframe { background: rgba(255,255,255,0.03); padding: 0.75rem; }
+    .rezervace-iframe iframe { width: 100%; border: none; display: block; }
+
+    /* ── KONTAKT ── */
+    #kontakt { background: var(--cream-light); }
+    .kontakt-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4.5rem; align-items: start; }
+    .kontakt-detail { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
+    .kontakt-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--wood-deep); display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .kontakt-icon svg { width: 20px; height: 20px; fill: var(--gold-light); }
+    .kontakt-detail-text strong {
+      display: block; font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.18rem;
+    }
+    .kontakt-detail-text a, .kontakt-detail-text span { color: var(--text-dark); text-decoration: none; font-size: 1rem; }
+    .kontakt-detail-text a:hover { color: var(--gold); }
+    .map-container { height: 420px; overflow: hidden; box-shadow: 0 16px 48px rgba(0,0,0,0.13); }
+    .map-container iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); padding: 2rem 1rem; text-align: center;
+      color: rgba(245,237,224,0.38); font-size: 0.78rem; letter-spacing: 0.04em;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { color: var(--gold-light); }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes float {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(-7px); }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .nav-phone { display: none; }
+      .hamburger { display: flex; }
+      nav { padding: 1.2rem 1.5rem; }
+      nav.scrolled { padding: 0.9rem 1.5rem; }
+      .highlights { grid-template-columns: 1fr 1fr; padding: 0 1rem; }
+      .highlight-item:nth-child(2) { border-right: none; }
+      .about-grid, .rezervace-grid, .kontakt-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-images { height: 340px; }
+      .equipment-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; height: 280px; }
+      .gallery-item { height: 200px; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 0; }
+      .equipment-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; height: 220px; }
+      .gallery-item { height: 180px; }
+      .highlights { padding: 0; }
+      .highlight-item { padding: 1.8rem 1rem; }
+      .hero-title { font-size: clamp(2.6rem, 11vw, 4rem); }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Roubenka <span>Záhoří</span></a>
+  <ul class="nav-links">
+    <li><a href="#o-chate">O chatě</a></li>
+    <li><a href="#vybaveni">Vybavení</a></li>
+    <li><a href="#galerie">Foto</a></li>
+    <li><a href="#cenik">Ceník</a></li>
+    <li><a href="#rezervace">Rezervace</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="tel:+420606729365" class="nav-phone">+420 606 729 365</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true">
+  <button class="mobile-nav-close" id="mobileClose" aria-label="Zavřít menu">&#10005;</button>
+  <a href="#o-chate" class="mobile-link">O chatě</a>
+  <a href="#vybaveni" class="mobile-link">Vybavení</a>
+  <a href="#galerie" class="mobile-link">Foto</a>
+  <a href="#cenik" class="mobile-link">Ceník</a>
+  <a href="#rezervace" class="mobile-link">Rezervace</a>
+  <a href="#kontakt" class="mobile-link">Kontakt</a>
+  <a href="tel:+420606729365" style="color:var(--gold-light);font-family:'Lato';font-size:1rem;margin-top:0.5rem;">+420 606 729 365</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Orlické Záhoří &nbsp;·&nbsp; Orlické hory</p>
+    <h1 class="hero-title">Roubenka<br><em>Záhoří</em></h1>
+    <p class="hero-subtitle">Rodinná dovolená v srdci Orlických hor</p>
+    <div class="hero-btns">
+      <a href="#rezervace" class="btn-primary">Zjistit volné termíny</a>
+      <a href="#o-chate" class="btn-outline" onclick="event.preventDefault();document.getElementById('o-chate').scrollIntoView({behavior:'smooth'})">Více o chatě</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true">Scroll</div>
+</section>
+
+<div class="highlights" aria-label="Klíčové informace">
+  <div class="highlight-item">
+    <h3>Horská příroda</h3>
+    <p>Malebná krajina mezi Bystřickými a Orlickými horami</p>
+  </div>
+  <div class="highlight-item">
+    <h3>Až 14 osob</h3>
+    <p>Celá roubenka pronajatá pouze vaší skupině</p>
+  </div>
+  <div class="highlight-item">
+    <h3>Léto i zima</h3>
+    <p>Ideální destinace pro dovolenou po celý rok</p>
+  </div>
+  <div class="highlight-item">
+    <h3>Útulná atmosféra</h3>
+    <p>Kachlová kamna, podlahové topení, infrasauna</p>
+  </div>
+</div>
+
+<section id="o-chate">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images reveal">
+        <img class="about-img-main"
+          src="https://www.roubenka-zahori.cz/downloads/foto-obsah/foto-hp.jpg"
+          alt="Roubenka Záhoří – pohled zvenku"
+          onerror="this.outerHTML='<div class=\'about-img-main img-placeholder\'><p>Fotografie</p></div>'">
+        <img class="about-img-secondary"
+          src="https://www.roubenka-zahori.cz/downloads/foto-obsah/foto-hp-2.jpg"
+          alt="Zahrada roubenky"
+          onerror="this.outerHTML='<div class=\'about-img-secondary img-placeholder\'><p>Zahrada</p></div>'">
+        <div class="about-badge" aria-label="Kapacita 14 osob">14<small>osob</small></div>
+      </div>
+      <div class="reveal" style="transition-delay:.15s">
+        <span class="section-label">O naší roubence</span>
+        <h2 class="section-title">Ubytování<br>s atmosférou</h2>
+        <p class="section-body">Naše roubenka se nachází v horské obci Orlické Záhoří, v malebné krajině mezi dvěma pohořími Bystřických a Orlických hor. Byť se jedná o novostavbu, snažili jsme se, aby citlivě zapadla do horského prostředí.</p>
+        <p class="section-body" style="margin-top:1.1rem">Oceníte skloubení veškerého komfortu moderního bydlení a útulnou atmosféru, ze které sálá nádech bydlení našich babiček. K roubence patří veliká zahrada s pergolou, travnatým hřištěm, houpačkou se skluzavkou a velkým pískovištěm. Hned vedle protéká horský potůček.</p>
+        <div class="about-features">
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Příjemné rodinné ubytování</p></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Nádherná okolní příroda</p></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Zábava pro děti</p></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Odpočinek pro dospělé</p></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Ideální v létě i v zimě</p></div>
+          <div class="about-feature"><div class="about-feature-dot"></div><p>Horský potůček u chalupy</p></div>
+        </div>
+        <div style="margin-top:2.5rem">
+          <a href="#rezervace" class="btn-primary" style="font-size:0.8rem">Rezervovat pobyt</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vybaveni">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <span class="section-label">Co u nás najdete</span>
+      <h2 class="section-title">Vybavení roubenky</h2>
+    </div>
+    <div class="equipment-grid">
+      <div class="eq-card">
+        <h3>Světnice &amp; kuchyňka</h3>
+        <p>Kachlová kamna s poležením jako z pohádky, výhled skrze francouzské okno na hřeben hor. Horkovzdušná trouba s indukcí, myčka, mikrovlnka, Nespresso kávovar a plně vybavená kuchyňka.</p>
+      </div>
+      <div class="eq-card">
+        <h3>4 pokoje &nbsp;·&nbsp; až 14 osob</h3>
+        <p>Stylové pokoje v 1.&nbsp;patře pro 2, 3, 4 a 5 osob. Dva z pokojů mají přístup do podkroví. K dispozici dětská postýlka, přebalovací pult, vanička a veškeré vybavení pro nejmenší.</p>
+      </div>
+      <div class="eq-card">
+        <h3>Koupelny &amp; toalety</h3>
+        <p>Velká koupelna s vanou a sprchovým koutem + samostatná toaleta v přízemí. V 1.&nbsp;patře menší koupelna se sprchovým koutem a toaletou. Vše moderně vybaveno.</p>
+      </div>
+      <div class="eq-card">
+        <h3>Infrasauna &amp; relaxace</h3>
+        <p>Prostorná hala s masivním schodištěm ukrývá dřevěnou infrasaunu pro dvě osoby – neocenitelný pomocník po celodenním lyžování nebo výletu. Nový profesionální sušák obuvi.</p>
+      </div>
+      <div class="eq-card">
+        <h3>Zahrada &amp; venkovní zázemí</h3>
+        <p>Velká zahrada s pergolou, místem k opékání, travnatým hřištěm, houpačkou se skluzavkou a pískovištěm. Hned vedle protéká horský potůček. Sklad pro sportovní vybavení.</p>
+      </div>
+      <div class="eq-card">
+        <h3>Parkování, WiFi &amp; topení</h3>
+        <p>4 parkovací stání přímo u chalupy, přístup po zpevněné cestě udržované i v zimě frézováním. Vysokorychlostní WiFi v celém objektu. Podlahové topení v přízemí, elektrokotel.</p>
+      </div>
+    </div>
+    <p style="color:rgba(245,237,224,.45);font-size:0.82rem;text-align:center;margin-top:2rem;letter-spacing:0.06em;">
+      Nekuřácký objekt &nbsp;·&nbsp; Bez domácích mazlíčků
+    </p>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Fotogalerie</span>
+      <h2 class="section-title">Nahlédněte dovnitř</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://www.roubenka-zahori.cz/downloads/foto-obsah/vybaveni-roubenky.jpg"
+          alt="Interiér roubenky"
+          onerror="this.outerHTML='<div class=\'gallery-placeholder\'><p>Fotografie brzy</p></div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="https://www.roubenka-zahori.cz/data/galleries/12/used/5a268fed56de4.jpg"
+          alt="Pokoj"
+          onerror="this.outerHTML='<div class=\'gallery-placeholder\'><p>Pokoj</p></div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="https://www.roubenka-zahori.cz/data/galleries/12/used/5a268fecb40ff.jpg"
+          alt="Koupelna"
+          onerror="this.outerHTML='<div class=\'gallery-placeholder\'><p>Koupelna</p></div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="https://www.roubenka-zahori.cz/data/galleries/12/used/5a268fed97b83.jpg"
+          alt="Světnice"
+          onerror="this.outerHTML='<div class=\'gallery-placeholder\'><p>Světnice</p></div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="https://www.roubenka-zahori.cz/data/galleries/12/used/5a268fed97ae0.jpg"
+          alt="Zahrada"
+          onerror="this.outerHTML='<div class=\'gallery-placeholder\'><p>Zahrada</p></div>'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cenik">
+  <div class="container">
+    <div class="reveal pricing-intro">
+      <span class="section-label">Podmínky pronájmu</span>
+      <h2 class="section-title">Ceník ubytování</h2>
+      <p class="section-body" style="margin:0 auto;text-align:center">Roubenka se pronajímá pouze jako celek. Maximální kapacita <strong>14 osob</strong>. Vždy se platí základní cena bez ohledu na počet hostů.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <span class="price-season">Letní sezóna</span>
+        <div class="price-amount">28&nbsp;900 <span>Kč</span></div>
+        <p class="price-note">Červenec &amp; srpen &nbsp;·&nbsp; týden (so–so)</p>
+        <div class="price-divider"></div>
+        <p class="price-detail">V letní sezóně jsou dostupné pouze týdenní pobyty. Příjezd v sobotu od 16:00, odjezd do 10:00.</p>
+      </div>
+      <div class="price-card featured reveal" style="transition-delay:.1s">
+        <span class="price-season">Zimní sezóna</span>
+        <div class="price-amount">24&nbsp;900 <span>Kč</span></div>
+        <p class="price-note">Leden &nbsp;·&nbsp; týden (so–so)</p>
+        <div class="price-divider"></div>
+        <p class="price-detail">Jarní prázdniny: <strong style="color:var(--gold-light)">29&nbsp;900 Kč</strong> / týden. Nejoblíbenější délky pobytu: <strong style="color:var(--gold-light)">7 nebo 14 dní</strong>. Lyžařský areál v dosahu, přístupová cesta udržovaná i v zimě.</p>
+      </div>
+      <div class="price-card reveal" style="transition-delay:.2s">
+        <span class="price-season">Mimo sezónu</span>
+        <div class="price-amount">24&nbsp;900 <span>Kč</span></div>
+        <p class="price-note">Týden (so–so)</p>
+        <div class="price-divider"></div>
+        <p class="price-detail">Prodloužený víkend (3+ nocí) pouze mimo hlavní sezónu: od <strong>14&nbsp;000 Kč</strong>. Termín příjezdu a odjezdu individuálně.</p>
+      </div>
+    </div>
+    <div class="pricing-note reveal">
+      <strong>V ceně zahrnuto:</strong> Pronájem chalup, úklid, spotřeba vody, ručníky, povlečení a základní hygienické prostředky (mýdlo, jar, tablety do myčky).<br><br>
+      <strong>Elektřina</strong> se platí dle skutečné spotřeby (VT i NT 6 Kč/kWh). &nbsp;·&nbsp;
+      <strong>Rekreační poplatek:</strong> 20 Kč / osoba / noc. &nbsp;·&nbsp;
+      <strong>Vratná kauce:</strong> 5&nbsp;000 Kč při příjezdu. &nbsp;·&nbsp;
+      <strong>Záloha:</strong> 50 % z celkové ceny při potvrzení rezervace, zbývajících 50 % min. 14 dní před příjezdem.
+    </div>
+  </div>
+</section>
+
+<section id="rezervace">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <span class="section-label">Plánujte dovolenou</span>
+      <h2 class="section-title">Volné termíny<br>&amp; Rezervace</h2>
+    </div>
+    <div class="rezervace-grid">
+      <div class="rezervace-col reveal">
+        <h3>Obsazenost termínů</h3>
+        <div class="rezervace-iframe">
+          <iframe
+            src="https://e-chalupy.cz/obsazenost/kalendar.php?id=8668&legenda=ano&jednotky=ano&pocetMesicu=12&legendaText=fff"
+            height="580"
+            title="Kalendář obsazenosti termínů">
+          </iframe>
+        </div>
+      </div>
+      <div class="rezervace-col reveal" style="transition-delay:.15s">
+        <h3>Napište nám</h3>
+        <div class="rezervace-iframe">
+          <iframe
+            src="https://www.e-chalupy.cz/api/kontakt.php?id=8668&klic=f79f62bd70B06BF&styl=1&text=eedca7&fontFamily=Fira+Sans&textTlacitko=Odeslat+popt%C3%A1vku"
+            height="580"
+            title="Rezervační formulář">
+          </iframe>
+        </div>
+      </div>
+    </div>
+    <p style="color:rgba(245,237,224,.4);font-size:0.82rem;text-align:center;margin-top:2.5rem;">
+      Nebo nás kontaktujte přímo na <a href="tel:+420606729365" style="color:var(--gold-light);text-decoration:none">+420 606 729 365</a>
+    </p>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="container">
+    <div class="kontakt-grid">
+      <div class="reveal">
+        <span class="section-label">Najdete nás</span>
+        <h2 class="section-title">Kontakt</h2>
+        <p class="section-body">Milí hosté, těšíme se na vás a věříme, že si v naší roubence užijete krásnou dovolenou nebo třeba jen prodloužený víkend.</p>
+        <div style="margin-top:2.5rem">
+          <div class="kontakt-detail">
+            <div class="kontakt-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <div class="kontakt-detail-text">
+              <strong>Majitelé</strong>
+              <span>Lukáš a Petra Smolovi</span>
+            </div>
+          </div>
+          <div class="kontakt-detail">
+            <div class="kontakt-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div class="kontakt-detail-text">
+              <strong>Telefon</strong>
+              <a href="tel:+420606729365">+420 606 729 365</a>
+            </div>
+          </div>
+          <div class="kontakt-detail">
+            <div class="kontakt-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div class="kontakt-detail-text">
+              <strong>E-mail</strong>
+              <a href="mailto:info@roubenka-zahori.cz">info@roubenka-zahori.cz</a>
+            </div>
+          </div>
+          <div class="kontakt-detail">
+            <div class="kontakt-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="kontakt-detail-text">
+              <strong>Adresa</strong>
+              <span>517 64 Orlické Záhoří</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d81592.6492174792!2d16.390775228518464!3d50.27754760747311!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470e0c15fb258553%3A0x400af0f66159770!2zNTE3IDY0IE9ybGlja8OpIFrDoWhvxZnDrQ!5e0!3m2!1scs!2scz!4v1484638768245"
+            title="Mapa – Orlické Záhoří" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Roubenka Záhoří &nbsp;·&nbsp; Lukáš a Petra Smolovi &nbsp;·&nbsp;
+    <a href="tel:+420606729365">+420 606 729 365</a> &nbsp;·&nbsp;
+    <a href="mailto:info@roubenka-zahori.cz">info@roubenka-zahori.cz</a>
+  </p>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 80);
+  }, { passive: true });
+
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < window.innerHeight * 1.2) {
+      heroBg.style.transform = `scale(1.12) translateY(${window.scrollY * 0.22}px)`;
+    }
+  }, { passive: true });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal, .highlight-item, .eq-card, .gallery-item, .price-card')
+    .forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.eq-card').forEach((el, i) => { el.style.transitionDelay = `${i * 0.07}s`; });
+  document.querySelectorAll('.gallery-item').forEach((el, i) => { el.style.transitionDelay = `${i * 0.09}s`; });
+  document.querySelectorAll('.highlight-item').forEach((el, i) => { el.style.transitionDelay = `${i * 0.1}s`; });
+
+  const hamburger   = document.getElementById('hamburger');
+  const mobileNav   = document.getElementById('mobileNav');
+  const mobileClose = document.getElementById('mobileClose');
+  const closeMenu = () => { mobileNav.classList.remove('open'); document.body.style.overflow = ''; };
+  hamburger.addEventListener('click', () => { mobileNav.classList.add('open'); document.body.style.overflow = 'hidden'; });
+  mobileClose.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+</script>
+</body>
+</html>
